@@ -42,7 +42,7 @@ def user_interaction():
                 elif vacanci['salary']['from'] >= salary_range_to:
                     continue
             elif vacanci['salary']['from'] is None:
-                if vacanci['salary']['to'] <= salary_range_to and vacanci['salary']['to'] >= salary_range_from:
+                if salary_range_from <= vacanci['salary']['to'] <= salary_range_to:
                     vacancies_avg_salary.append(vacanci)
                 elif vacanci['salary']['to'] >= salary_range_to:
                     continue
@@ -50,6 +50,7 @@ def user_interaction():
                     continue
             else:
                 continue
+
     except Exception:
         print("Вакансии не найдены")
     """Получение Топ-N вакансий"""
@@ -57,7 +58,10 @@ def user_interaction():
     #pprint(vacancies_page)
     """Преобразование полученного списка вакансий в список Vacancy"""
     vacancies_list = vacancies_from_json(vacancies_page)
-    pprint(vacancies_list)
+    if vacancies_list == []:
+        print("Вакансии не найдены")
+    else:
+        pprint(vacancies_list)
 
     vacancy = Vacancy("Python Developer", "<https://hh.ru/vacancy/123456>", "100 000-150 000 руб.",
                       "Требования: опыт работы от 3 лет...", "Тольятти")

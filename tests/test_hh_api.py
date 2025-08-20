@@ -1,7 +1,6 @@
 from unittest.mock import Mock
 
 
-
 def test_load_vacancies():
     mock_load_vacancies = Mock(return_value="Получения вакансий")
     load_vacancies = mock_load_vacancies
@@ -14,6 +13,10 @@ def test_connect():
     _connect = mock_connect
     assert _connect() == "Подключения к API"
     mock_connect.assert_called_with()
+
+
+
+
 
 
 

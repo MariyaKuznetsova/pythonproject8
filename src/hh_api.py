@@ -29,7 +29,7 @@ class HeadHunterAPI(AbstractJobParserAPI):
         """Метод подключения к API"""
         response = requests.get(self.__base_url)
         print(response.status_code)
-        return response
+        return response.json()
 
     def load_vacancies(self, keyword: str) -> List[Dict]:
         """Метод получения вакансий по ключевому слову"""

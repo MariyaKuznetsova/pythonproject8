@@ -11,8 +11,6 @@ def vacancies_from_json(vacancies: List[Dict[str, Any]]):
     for item in vacancies:
         name = item["name"]
         url = item["url"]
-        description = item["description"]
-        city = item["city"]
         salary = item["salary"]
         if salary is not None and salary["from"] is not None:
             if salary["from"] is not None and salary["to"] is not None:
@@ -26,7 +24,8 @@ def vacancies_from_json(vacancies: List[Dict[str, Any]]):
                 salary = f"{salary["to"]} {salary["currency"]}"
         elif salary is None:
             salary = "Зарплата не указана"
-
+        description = item["description"]
+        city = item["city"]
         vacancy = Vacancy(name, url, salary, description, city)
 
         data.append(vacancy)
